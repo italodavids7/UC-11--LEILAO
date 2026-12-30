@@ -208,7 +208,9 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }
 
     private void btnProdutos1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutos1ActionPerformed
-        // TODO add your handling code here:
+        listagemVIEW lista = new listagemVIEW();
+        lista.setLocationRelativeTo(this);
+        lista.setVisible(true);
     }//GEN-LAST:event_btnProdutos1ActionPerformed
 
     /**
