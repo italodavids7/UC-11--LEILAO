@@ -175,7 +175,18 @@ public class cadastroVIEW extends javax.swing.JFrame {
     private void salvarProduto() {
         ProdutosDTO produto = new ProdutosDTO();
         produto.setNome(cadastroNome.getText().trim());
-        produto.setValor(Integer.parseInt(cadastroValor.getText().trim()));
+        if (produto.getNome().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Cadastro não realizado. Informe o nome do produto.",
+                    "Nome obrigatório", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            produto.setValor(Integer.parseInt(cadastroValor.getText().trim()));
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Cadastro não realizado. Informe um valor inteiro.",
+                    "Valor inválido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         produto.setStatus("A Venda");
 
         try {
