@@ -165,31 +165,28 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
-        
+        salvarProduto();
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-         ProdutosDTO produto = new ProdutosDTO();
-
-    produto.setNome(cadastroNome.getText());
-    produto.setValor(Integer.parseInt(cadastroValor.getText()));
-    produto.setStatus("A Venda"); // ou outro status que desejar
-
-    ProdutosDAO dao = new ProdutosDAO();
-
-    dao.cadastrarProduto(produto);
-    
+        salvarProduto();
     }//GEN-LAST:event_btnSalvarActionPerformed
+
+    private void salvarProduto() {
+        ProdutosDTO produto = new ProdutosDTO();
+        produto.setNome(cadastroNome.getText().trim());
+        produto.setValor(Integer.parseInt(cadastroValor.getText().trim()));
+        produto.setStatus("A Venda");
+
+        try {
+            if (new ProdutosDAO().cadastrarProduto(produto)) {
+                cadastroNome.setText("");
+                cadastroValor.setText("");
+            }
+        } catch (java.sql.SQLException e) {
+            JOptionPane.showMessageDialog(this, "Erro ao salvar o produto.");
+        }
+    }
 
     private void btnProdutos1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutos1ActionPerformed
         // TODO add your handling code here:
