@@ -180,12 +180,20 @@ public class cadastroVIEW extends javax.swing.JFrame {
 
         try {
             if (new ProdutosDAO().cadastrarProduto(produto)) {
+                JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!");
                 cadastroNome.setText("");
                 cadastroValor.setText("");
+            } else {
+                informarFalha();
             }
         } catch (java.sql.SQLException e) {
-            JOptionPane.showMessageDialog(this, "Erro ao salvar o produto.");
+            informarFalha();
         }
+    }
+
+    private void informarFalha() {
+        JOptionPane.showMessageDialog(this, "Não foi possível cadastrar o produto. Verifique o banco de dados.",
+                "Erro no cadastro", JOptionPane.ERROR_MESSAGE);
     }
 
     private void btnProdutos1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutos1ActionPerformed
