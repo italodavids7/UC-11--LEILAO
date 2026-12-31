@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /*
@@ -136,12 +137,32 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
-        ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        int id;
+        try {
+            id = Integer.parseInt(id_produto_venda.getText().trim());
+            if (id <= 0) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Informe um ID inteiro positivo.",
+                    "ID inválido", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            boolean vendido = new ProdutosDAO().venderProduto(id);
+            listarProdutos();
+            if (vendido) {
+                id_produto_venda.setText("");
+                JOptionPane.showMessageDialog(this, "Produto " + id + " vendido com sucesso!");
+            } else {
+                JOptionPane.showMessageDialog(this, "Produto inexistente ou já vendido.",
+                        "Venda não realizada", JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (java.sql.SQLException e) {
+            JOptionPane.showMessageDialog(this, "Não foi possível registrar a venda. Verifique a conexão com o MySQL.",
+                    "Erro na venda", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
