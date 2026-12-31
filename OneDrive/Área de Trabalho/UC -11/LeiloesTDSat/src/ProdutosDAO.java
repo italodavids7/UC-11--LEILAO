@@ -28,6 +28,16 @@ public class ProdutosDAO {
         }
     }
 
+    public boolean venderProduto(int id) throws SQLException {
+        String sql = "UPDATE produtos SET status = 'Vendido' "
+                + "WHERE id = ? AND (status IS NULL OR status <> 'Vendido')";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            return stmt.executeUpdate() == 1;
+        }
+    }
+
     public ArrayList<ProdutosDTO> listarProdutos() throws SQLException {
         ArrayList<ProdutosDTO> produtos = new ArrayList<>();
         String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
