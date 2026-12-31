@@ -166,8 +166,16 @@ public class listagemVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        vendasVIEW vendas = new vendasVIEW();
+        try {
+            vendas.carregarVendas();
+            vendas.setLocationRelativeTo(this);
+            vendas.setVisible(true);
+        } catch (java.sql.SQLException e) {
+            vendas.dispose();
+            JOptionPane.showMessageDialog(this, "Não foi possível consultar as vendas.",
+                    "Erro na consulta", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
